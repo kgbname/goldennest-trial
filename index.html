@@ -112,13 +112,21 @@ figure{margin:0}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 @media (min-width:1080px){
-  .head-nav{display:flex}
-  .head-cta{display:block}
+  .head-nav{display:flex;gap:clamp(11px,1.3vw,26px)}
   .burger{display:none}
+}
+@media (min-width:1280px){
+  .head-nav{gap:30px}
+  .head-cta{display:block}
+}
+@media (min-width:1080px) and (max-width:1279px){
+  .head-nav a{font-size:.85rem}
+  .brand-name{font-size:.9rem}
+  .brand-en{font-size:.52rem}
 }
 
 /* 모바일 메뉴 */
-.mnav{position:fixed;inset:0;z-index:55;background:var(--bg);padding:24px;display:flex;flex-direction:column;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .4s ease,opacity .3s}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--bg);padding:24px;display:flex;flex-direction:column;overflow-y:auto;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .4s ease,opacity .3s}
 .mnav.open{transform:none;opacity:1;pointer-events:auto}
 .mnav-top{display:flex;align-items:center;justify-content:space-between;min-height:60px}
 .mnav-close{width:44px;height:44px;border:1px solid rgba(11,37,69,.18);border-radius:50%;font-size:1.2rem;color:var(--navy);line-height:1}
@@ -418,6 +426,134 @@ body.locked{overflow:hidden}
 .textsize button:hover{color:#fff}
 .textsize button[aria-pressed="true"]{background:var(--bg);color:var(--navy)}
 @media (max-width:420px){.textsize button{padding:10px 20px;font-size:.9rem}}
+
+/* ═══════════════ 바로가기 네 칸 ═══════════════ */
+.quick{padding:30px 0 10px;background:var(--bg)}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.quick-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.quick-grid{grid-template-columns:repeat(5,1fr);gap:14px}}
+.quick-card{position:relative;display:flex;flex-direction:column;min-height:100%;padding:22px 20px 20px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);transition:border-color .22s,box-shadow .22s,transform .22s}
+.quick-card:hover{border-color:rgba(11,37,69,.28);box-shadow:0 16px 36px rgba(11,37,69,.08);transform:translateY(-2px)}
+.quick-no{font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--gold-deep)}
+.quick-title{margin-top:10px;font-size:calc(1.02rem * var(--tScale));font-weight:700;color:var(--navy);letter-spacing:-0.02em;line-height:1.4}
+.quick-desc{margin-top:7px;padding-right:26px;font-size:.82rem;line-height:1.65;color:var(--muted)}
+.quick-arrow{position:absolute;right:18px;bottom:18px;width:22px;height:22px;color:var(--gold-deep);transition:transform .22s}
+.quick-arrow svg{width:100%;height:100%;display:block}
+.quick-card:hover .quick-arrow{transform:translateX(3px)}
+@media (max-width:420px){.quick-card{padding:18px 15px 17px}.quick-desc{padding-right:20px;font-size:.78rem}}
+@media (max-width:699px){
+  .quick-grid > .quick-card:last-child:nth-child(odd){grid-column:span 2}
+}
+
+/* ═══════════════ 방문 예약 ═══════════════ */
+.book-grid{display:grid;gap:22px;margin-top:8px;align-items:start}
+.book-grid > *{min-width:0}
+@media (min-width:980px){.book-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:26px}}
+.book-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:26px 24px}
+.book-card h3{font-size:1.1rem;letter-spacing:-0.02em}
+.book-card .cap{margin-top:8px;font-size:.83rem;line-height:1.75;color:var(--muted)}
+.myside{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:26px 24px}
+@media (min-width:980px){.myside{position:sticky;top:104px}}
+.bstep{margin-top:24px}
+.bstep > .lab{display:flex;align-items:baseline;gap:9px;font-size:.85rem;font-weight:700;color:var(--navy)}
+.bstep > .lab em{font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:var(--gold-deep)}
+.datestrip{display:flex;gap:8px;margin-top:11px;padding:2px 2px 8px;overflow-x:auto;scrollbar-width:thin}
+.dchip{flex:none;width:62px;padding:9px 0 10px;border-radius:12px;border:1px solid rgba(11,37,69,.16);background:var(--white);text-align:center;color:var(--navy);transition:background .18s,color .18s,border-color .18s}
+.dchip b{display:block;font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
+.dchip i{display:block;margin-top:1px;font-style:normal;font-size:.72rem;color:var(--muted)}
+.dchip:hover{border-color:var(--navy)}
+.dchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.dchip[aria-pressed="true"] i{color:rgba(255,255,255,.8)}
+.dchip[aria-pressed="true"] b{color:#fff}
+.dchip.is-today{border-color:var(--gold-light)}
+.dchip.is-today b{color:var(--gold-deep)}
+.dchip.is-today[aria-pressed="true"] b{color:#fff}
+.slotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+@media (max-width:420px){.slotgrid{grid-template-columns:repeat(2,1fr)}}
+.slot{padding:11px 6px;border-radius:10px;border:1px solid rgba(11,37,69,.16);background:var(--white);font-size:.9rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;transition:background .18s,color .18s,border-color .18s}
+.slot:hover:not(:disabled){border-color:var(--navy)}
+.slot[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.slot:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+.slot em{display:block;margin-top:1px;font-style:normal;font-size:.66rem;font-weight:500;color:var(--muted);text-decoration:none}
+.booked{margin-top:12px;font-size:.79rem;line-height:1.7;color:var(--muted)}
+.field{margin-top:14px}
+.field > label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.field input,.field select,.field textarea{margin-top:8px;width:100%;padding:12px 13px;border:1px solid rgba(11,37,69,.18);border-radius:8px;background:var(--white);color:var(--navy);font:inherit;font-size:.9rem;line-height:1.5}
+.field textarea{min-height:92px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,143,114,.14)}
+.row2{display:grid;gap:0 14px}
+@media (min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.chk{display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:.79rem;line-height:1.65;color:var(--muted);cursor:pointer}
+.chk input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--gold-deep)}
+.book-done{margin-top:16px;padding:15px 17px;border-radius:var(--r-s);background:#EDF2E9;border:1px solid #D4E0CC;font-size:.86rem;line-height:1.7;color:#33513A}
+.book-done b{display:block;margin-bottom:3px;font-size:.92rem;color:#2C4A33}
+.mylist{display:grid;gap:10px;margin-top:14px}
+.myres{border:1px solid var(--line);border-radius:var(--r-s);padding:14px 15px;background:var(--bg)}
+.myres .l1{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.myres .l1 b{font-size:.94rem;color:var(--navy)}
+.myres .l2{margin-top:6px;font-size:.83rem;line-height:1.65;color:var(--muted)}
+.myres .acts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.myres .acts .btn{padding:8px 13px;font-size:.79rem}
+.cap-note{font-size:.84rem;line-height:1.7;color:var(--muted)}
+.badge{display:inline-block;font-size:.69rem;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--bg-soft);color:var(--muted);border:1px solid transparent}
+.badge.ok{background:#E9F0E5;color:#3F6247}
+.badge.wait{background:#F8EFDC;color:#8A6823}
+.badge.no{background:#F6E4E1;color:#97382E}
+
+/* ═══════════════ 식단표 주 이동 ═══════════════ */
+.menu-nav{display:flex;align-items:center;gap:8px}
+.menu-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,37,69,.2);color:var(--navy);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.menu-nav button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.menu-nav svg{width:15px;height:15px}
+.menu-week{min-width:9.5em;text-align:center;font-size:.88rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.menu-week small{display:block;margin-top:2px;font-size:.72rem;font-weight:500;color:var(--gold-deep)}
+.menu-today{margin-top:12px;font-size:.83rem;color:var(--muted)}
+.menu-today b{color:var(--navy);font-weight:600}
+
+/* ═══════════════ 소식 목록 ═══════════════ */
+.notice-list{border-top:1px solid var(--line)}
+.notice-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:17px 2px;border-bottom:1px solid var(--line);text-align:left;transition:color .18s}
+.notice-row .cat{font-size:.69rem;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);border:1px solid var(--gold-light);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.notice-row .ttl{font-size:.97rem;font-weight:600;color:var(--navy);transition:color .18s}
+.notice-row .dt{font-size:.77rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.notice-row:hover .ttl{color:var(--gold-deep)}
+@media (max-width:520px){
+  .notice-row{grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
+  .notice-row .dt{grid-column:2;font-size:.74rem}
+  .notice-row .ttl{grid-column:2}
+}
+
+/* ═══════════════ 모달 · 관리자 시트 · 알림 ═══════════════ */
+.modal{position:fixed;inset:0;z-index:85;display:none;padding:20px;overflow-y:auto;background:rgba(8,20,36,.6)}
+.modal.on{display:grid;place-items:center}
+.modal-card{width:min(680px,100%);max-height:86vh;overflow-y:auto;background:var(--bg);border-radius:var(--r-l);padding:26px 24px;box-shadow:0 30px 70px rgba(8,22,40,.32)}
+.modal-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.modal-hd h3{font-size:1.12rem;line-height:1.45}
+.modal-hd .meta{margin-top:7px;font-size:.79rem;color:var(--gold-deep);font-weight:600;letter-spacing:.02em}
+.modal .x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(11,37,69,.18);font-size:1.05rem;line-height:1;color:var(--navy)}
+.modal-body{margin-top:18px;font-size:.92rem;line-height:1.95;color:var(--text);white-space:pre-line}
+.sheet{position:fixed;inset:0;z-index:95;display:none;padding:16px;overflow-y:auto;background:rgba(8,20,36,.58)}
+.sheet.on{display:flex;align-items:flex-start;justify-content:center}
+.sheet-card{width:min(720px,100%);margin:auto;background:var(--bg);border-radius:var(--r-l);padding:24px 22px 26px;box-shadow:0 30px 70px rgba(8,22,40,.34)}
+.adm-item{border:1px solid var(--line);border-radius:var(--r-s);background:var(--white);padding:14px 16px;margin-top:10px}
+.adm-item .t{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.adm-item .t b{font-size:.94rem;color:var(--navy)}
+.adm-item p{margin-top:6px;font-size:.83rem;line-height:1.65;color:var(--muted)}
+.adm-item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.adm-item .acts .btn{padding:9px 15px;font-size:.8rem}
+.adm-label{margin-top:22px;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.adm-err{margin-top:10px;font-size:.8rem;color:#97382E;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,14px);z-index:98;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:var(--navy);color:#fff;font-size:.85rem;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 14px 34px rgba(11,37,69,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ═══════════════ 시험용 표시 · 꼬리말 고지 ═══════════════ */
+.demo-tag{display:inline-block;margin-right:6px;font-size:.66rem;font-weight:700;letter-spacing:.08em;color:var(--gold-deep);border:1px solid var(--gold-light);border-radius:4px;padding:1px 5px;vertical-align:1px}
+.foot-notice{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);font-size:.79rem;line-height:1.8;color:var(--muted)}
+.foot-notice b{color:var(--navy);font-weight:600}
+.foot-admin{margin-top:12px;font-size:.79rem;color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px}
+.foot-admin:hover{color:var(--navy)}
+.contact-box .btn.ghostl{border-color:rgba(255,255,255,.42);color:#fff;background:none}
+.contact-box .btn.ghostl:hover{background:rgba(255,255,255,.12);border-color:#fff}
 </style>
 </head>
 <body>
@@ -438,8 +574,11 @@ body.locked{overflow:hidden}
       <a href="#about">원 소개</a>
       <a href="#care">공간·돌봄</a>
       <a href="#visit">비용·입소</a>
-      <a href="#news">식단·소식</a>
+      <a href="#booking">방문 예약</a>
+      <a href="#menu">식단표</a>
+      <a href="#news">소식</a>
       <a href="#way">오시는 길</a>
+      <a href="#jobs">채용 공고</a>
     </nav>
 
     <div class="head-cta">
@@ -471,12 +610,15 @@ body.locked{overflow:hidden}
     <a href="#about"><em>01</em>원 소개</a>
     <a href="#care"><em>02</em>공간·돌봄</a>
     <a href="#visit"><em>03</em>비용·입소</a>
-    <a href="#news"><em>04</em>식단·소식</a>
-    <a href="#way"><em>05</em>오시는 길</a>
+    <a href="#booking"><em>04</em>방문 예약</a>
+    <a href="#menu"><em>05</em>식단표</a>
+    <a href="#news"><em>06</em>소식</a>
+    <a href="#way"><em>07</em>오시는 길</a>
+    <a href="#jobs"><em>08</em>채용 공고</a>
   </nav>
   <div class="mnav-foot">
     <a class="btn navy" href="tel:0313661910">유선상담 031-366-1910</a>
-    <p class="mnav-addr">경기도 화성시 향남읍 도이3길 26-13<br>상담은 전화로 시간을 예약해 주세요.</p>
+    <p class="mnav-addr">경기도 화성시 향남읍 도이3길 26-13<br>전화 또는 아래 방문 예약으로 시간을 정해 주세요.</p>
   </div>
 </div>
 
@@ -537,7 +679,12 @@ body.locked{overflow:hidden}
   </aside>
 </div>
 
-<!-- ═══════════ 원 소개 ═══════════ -->
+<!-- ═══════════ 바로가기 네 칸 ═══════════ -->
+<nav class="quick" aria-label="바로가기">
+  <div class="wrap">
+    <div class="quick-grid" id="quickGrid"></div>
+  </div>
+</nav>
 <section class="sec" id="about">
   <div class="wrap">
     <div class="phil">
@@ -855,96 +1002,113 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<!-- ═══════════ 식단·소식 ═══════════ -->
+<!-- ═══════════ 방문 예약 ═══════════ -->
+<section class="sec" id="booking">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <p class="kicker">방문 예약</p>
+      <h2 class="sec-title">보고 싶은 날,<br>미리 자리를 잡아 두세요</h2>
+      <p class="sec-lead">방문은 한 시간 단위로 받고, <strong>한 시간에는 한 가정만</strong> 모십니다. 아래에서 날짜와 시간을 고르고 신청하시면, 원에서 확인한 뒤 전화로 연락드립니다.</p>
+    </div>
+
+    <div class="book-grid">
+      <!-- 방문 예약 신청 -->
+      <div class="book-card rev">
+        <h3>방문 예약 신청</h3>
+        <p class="cap">날짜와 시간을 고른 뒤, 신청하시는 분의 성함과 연락처를 적어 주세요.</p>
+
+        <div class="bstep">
+          <p class="lab"><em>01</em>방문하실 날</p>
+          <div class="datestrip" id="bookDates" role="group" aria-label="방문 날짜 고르기"></div>
+        </div>
+
+        <div class="bstep">
+          <p class="lab"><em>02</em>방문하실 시간</p>
+          <div class="slotgrid" id="bookSlots" role="group" aria-label="방문 시간 고르기"></div>
+          <p class="booked">한 시간 단위로 예약을 받습니다. 이미 예약된 시간은 마감으로 표시됩니다.</p>
+        </div>
+
+        <div class="bstep">
+          <p class="lab"><em>03</em>신청하시는 분</p>
+          <div class="row2">
+            <div class="field"><label for="bkName">성함</label><input id="bkName" type="text" autocomplete="name" placeholder="성함을 적어 주세요"></div>
+            <div class="field"><label for="bkPhone">연락처</label><input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="bkElder">어르신 성함</label><input id="bkElder" type="text" placeholder="예: 이영자"></div>
+            <div class="field"><label for="bkRel">관계</label>
+              <select id="bkRel">
+                <option>딸</option>
+                <option>아들</option>
+                <option>며느리</option>
+                <option>사위</option>
+                <option>배우자</option>
+                <option>손주</option>
+                <option>기타</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="bkMemo">문의 내용 (선택)</label><textarea id="bkMemo" placeholder="예: 어머니 생신이라 케이크를 가지고 가려고 합니다."></textarea></div>
+          <label class="chk"><input type="checkbox" id="bkAgree"><span>방문 예약을 위해 이름·연락처·어르신 성함을 수집·이용하는 데 동의합니다. <span style="font-size:.74rem">(시안 — 실제 서비스에서는 수집 항목·목적·보관 기간을 이 자리에 적고 서버로 접수합니다.)</span></span></label>
+          <button class="btn gold full" type="button" id="bkSubmit" style="margin-top:16px">방문 예약 신청하기</button>
+          <div class="book-done" id="bkDone" hidden></div>
+        </div>
+      </div>
+
+      <!-- 신청한 예약 -->
+      <aside class="myside rev" aria-labelledby="myResTitle">
+        <h3 id="myResTitle">신청한 예약</h3>
+        <p class="cap">이 브라우저에서 신청한 예약입니다. 원에서 확인하면 승인 여부가 표시됩니다.</p>
+        <div class="mylist" id="myRes"></div>
+        <p class="booked" style="margin-top:18px">급하시면 <a href="tel:0313661910" style="color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px">031-366-1910</a>으로 바로 전화 주셔도 됩니다.</p>
+      </aside>
+    </div>
+
+    <p class="news-note" style="margin-top:24px"><span class="demo-tag">시안</span>예약은 이 기기 브라우저에만 저장되고 원으로 전송되지 않습니다. 실제 서비스에는 접수 서버와 문자 알림이 필요합니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 식단표 ═══════════ -->
+<section class="sec soft" id="menu">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <p class="kicker">식단표</p>
+      <h2 class="sec-title">이번 주 식탁</h2>
+      <p class="sec-lead">하루 세 끼와 간식은 <strong>원내 주방에서 직접 조리</strong>해 따뜻한 상태로 올립니다. 지난주와 다음 주 식단도 함께 보실 수 있습니다.</p>
+    </div>
+
+    <div class="menu-card rev" style="margin-top:0">
+      <div class="menu-head">
+        <h3>주간 식단표</h3>
+        <div class="menu-nav">
+          <button type="button" id="menuPrev" aria-label="지난 주 식단">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="menu-week" id="menuRange" aria-live="polite"></span>
+          <button type="button" id="menuNext" aria-label="다음 주 식단">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="menu-today" id="menuToday"></p>
+      <p class="tbl-hint">작은 화면에서는 표를 옆으로 넘겨 보실 수 있습니다.</p>
+      <div class="menu-wrap" id="menuBox"></div>
+      <p class="menu-note">식단은 사정에 따라 바뀔 수 있습니다. 부드러운 식사가 필요하신 분은 형태를 바꿔 드리고, 알레르기나 삼킴 불편은 상담 때 알려 주세요.</p>
+      <p class="news-note"><span class="demo-tag">시안</span>시안용 예시 식단입니다. 실제 식단으로 바꾸면 이 표시를 지웁니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 소식 ═══════════ -->
 <section class="sec" id="news">
   <div class="wrap">
     <div class="sec-head rev">
-      <p class="kicker">식단과 소식</p>
-      <h2 class="sec-title">이번 주 식단과<br>원의 소식</h2>
-      <p class="sec-lead">어르신이 무엇을 드시고, 무엇을 하며 지내시는지 기록으로 남깁니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <p class="kicker">소식</p>
+      <h2 class="sec-title">원의 소식과<br>활동 사진</h2>
+      <p class="sec-lead">공지와 활동 소식을 모았습니다. 제목을 누르면 내용을 크게 보실 수 있고, 사진은 누르면 화면 가득 열립니다.</p>
     </div>
 
-    <div class="notices rev">
-      <details class="notice" open>
-        <summary><span class="date">2026.12.11</span><span class="title">홈페이지를 새로 열었습니다</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="body">부모님의 하루를 사진과 기록으로 보여 드리는 홈페이지를 준비했습니다. 시설 소개와 비용, 식단과 소식을 이곳에서 확인하실 수 있습니다. 궁금하신 점은 031-366-1910으로 전화 주세요.</div>
-      </details>
-      <details class="notice">
-        <summary><span class="date">2026.12.11</span><span class="title">이번 주 식단표를 올렸습니다</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="body">원내에서 직접 조리한 이번 주 식사입니다. 어르신의 상태에 따라 부드러운 식사나 다진 식사로 형태를 바꿔 드리고, 삼킴이 불편하신 분은 식사 모양과 양을 따로 확인합니다.</div>
-      </details>
-      <details class="notice">
-        <summary><span class="date">2026.12.05</span><span class="title">12월 활동 사진을 올렸습니다</span><span class="plus" aria-hidden="true"></span></summary>
-        <div class="body">동백꽃 만들기와 노래·율동 시간, 겨울 간식 사진을 아래에 올렸습니다. 사진을 누르면 크게 보실 수 있습니다.</div>
-      </details>
-    </div>
-
-    <div class="menu-card rev">
-      <div class="menu-head">
-        <h3>이번 주 식단표</h3>
-        <span>12월 7일(월) ~ 12월 13일(일) · 원내 직접 조리</span>
-      </div>
-      <p class="tbl-hint">작은 화면에서는 표를 옆으로 넘겨 보실 수 있습니다.</p>
-      <div class="menu-wrap">
-        <table class="menu">
-          <thead>
-            <tr>
-              <th scope="col">구분</th>
-              <th scope="col">월<small>12.7</small></th>
-              <th scope="col">화<small>12.8</small></th>
-              <th scope="col">수<small>12.9</small></th>
-              <th scope="col">목<small>12.10</small></th>
-              <th scope="col" class="today">금<small>12.11</small></th>
-              <th scope="col">토<small>12.12</small></th>
-              <th scope="col">일<small>12.13</small></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">아침</th>
-              <td>잡곡밥, 미역국, 계란찜, 배추김치</td>
-              <td>흰죽, 된장국, 두부조림, 깍두기</td>
-              <td>잡곡밥, 시래기국, 멸치볶음, 배추김치</td>
-              <td>야채죽, 장국, 달걀찜, 깍두기</td>
-              <td class="today">잡곡밥, 콩나물국, 어묵볶음, 배추김치</td>
-              <td>잡곡밥, 미역국, 진미채볶음, 깍두기</td>
-              <td>죽, 된장국, 두부김, 배추김치</td>
-            </tr>
-            <tr>
-              <th scope="row">점심</th>
-              <td>잡곡밥, 소고기무국, 고등어구이, 시금치나물</td>
-              <td>잡곡밥, 닭곰탕, 잡채, 열무김치</td>
-              <td>잡곡밥, 차돌된장찌개, 생선구이, 무생채</td>
-              <td>보쌈정식, 잔치국수, 겉절이</td>
-              <td class="today">카레라이스, 계란국, 과일샐러드</td>
-              <td>비빔밥, 콩나물국, 계란후라이</td>
-              <td>잡곡밥, 갈비탕, 도라지무침, 겉절이</td>
-            </tr>
-            <tr>
-              <th scope="row">저녁</th>
-              <td>잡곡밥, 콩나물국, 돼지불고기, 도라지무침</td>
-              <td>잡곡밥, 북엇국, 달걀말이, 가지나물</td>
-              <td>잡곡밥, 감자탕, 시금치무침, 오이소박이</td>
-              <td>잡곡밥, 소고기미역국, 두부구이, 콩나물무침</td>
-              <td class="today">잡곡밥, 동태탕, 돼지갈비찜, 무나물</td>
-              <td>잡곡밥, 닭백숙, 감자조림, 배추김치</td>
-              <td>잡곡밥, 된장찌개, 조기구이, 시금치나물</td>
-            </tr>
-            <tr>
-              <th scope="row">간식</th>
-              <td>홍시, 두유</td>
-              <td>찐빵, 우유</td>
-              <td>귤, 요구르트</td>
-              <td>고구마, 두유</td>
-              <td class="today">바나나, 우유</td>
-              <td>떡, 식혜</td>
-              <td>홍시, 요구르트</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="menu-note">식단은 사정에 따라 바뀔 수 있습니다. 부드러운 식사가 필요하신 분은 형태를 바꿔 드리고, 알레르기나 삼킴 불편은 상담 때 알려 주세요.</p>
-    </div>
+    <div class="notice-list rev" id="noticeList"></div>
 
     <div class="photo-grid rev" id="photoGrid">
       <figure><button type="button" data-i="0"><img src="assets/photos/program-art.jpg" alt="동백꽃 만들기 활동" loading="lazy"><figcaption><b>동백꽃 만들기</b>휴지를 찢어 꽃잎을 붙였습니다 · 12.5</figcaption></button></figure>
@@ -954,7 +1118,7 @@ body.locked{overflow:hidden}
       <figure><button type="button" data-i="4"><img src="assets/photos/garden-flower.jpg" alt="정원의 계절 꽃" loading="lazy"><figcaption><b>정원</b>계절 꽃을 함께 보았습니다 · 11.20</figcaption></button></figure>
       <figure><button type="button" data-i="5"><img src="assets/photos/care-disinfect.jpg" alt="공용 공간 정기 방역" loading="lazy"><figcaption><b>정기 방역</b>공용 공간을 소독하고 환기했습니다 · 11.15</figcaption></button></figure>
     </div>
-    <p class="news-note">※ 공지와 식단표는 시안용 예시입니다. 실제 운영 내용으로 채워 넣습니다.</p>
+    <p class="news-note"><span class="demo-tag">시안</span>공지와 활동 사진은 시안용 예시입니다. 실제 운영 내용으로 채워 넣습니다.</p>
   </div>
 </section>
 
@@ -1019,11 +1183,56 @@ body.locked{overflow:hidden}
         <div class="contact-box">
           <p class="lab">입주 · 방문 상담</p>
           <a class="phone" href="tel:0313661910">031-366-1910</a>
-          <p>전화로 시간을 예약해 주시면, 시설 설명보다 가족의 이야기부터 듣겠습니다.</p>
+          <p>전화로 시간을 예약하시거나, 아래 방문 예약에서 날짜와 시간을 골라 신청하실 수 있습니다.</p>
           <a class="btn" href="tel:0313661910">전화로 상담하기</a>
+          <a class="btn ghostl" href="#booking" style="margin-top:10px">온라인 방문 예약</a>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════ 채용 공고 ═══════════ -->
+<section class="sec" id="jobs">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <p class="kicker">채용 공고</p>
+      <h2 class="sec-title">함께 일하실 분을<br>찾습니다</h2>
+      <p class="sec-lead">골든네스트요양원에서 함께 일하실 분을 기다립니다. 모집 분야와 자격, 근무 조건은 아래에 정리해 두었습니다. 지원과 문의는 대표전화 <strong>031-366-1910</strong>으로 주세요.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card rev">
+        <span class="tag">모집 분야</span>
+        <h3>분야·인원</h3>
+        <p>모집 분야와 인원은 확정되는 대로 이 자리에 안내드립니다. 궁금하신 점은 전화로 문의해 주세요.</p>
+      </div>
+      <div class="info-card rev">
+        <span class="tag">자격 요건</span>
+        <h3>자격·경력</h3>
+        <p>분야별 자격 요건과 경력 기준을 확인한 뒤 이 자리에 적습니다.</p>
+      </div>
+      <div class="info-card rev">
+        <span class="tag">근무 조건</span>
+        <h3>근무 시간·급여</h3>
+        <p>근무 시간과 급여, 복리후생은 면접 때 안내드립니다.</p>
+      </div>
+      <div class="info-card rev">
+        <span class="tag">지원 방법</span>
+        <h3>전화 문의 → 면접</h3>
+        <p>전화 주시면 담당자가 안내드립니다. 방문 면접으로 진행합니다.</p>
+        <p class="mini">031-366-1910</p>
+      </div>
+    </div>
+
+    <div class="contact-box rev" style="margin-top:28px">
+      <p class="lab">채용 문의</p>
+      <a class="phone" href="tel:0313661910">031-366-1910</a>
+      <p>전화로 문의하시면 담당자가 안내드립니다.</p>
+      <a class="btn" href="tel:0313661910">전화로 문의하기</a>
+    </div>
+
+    <p class="news-note"><span class="demo-tag">시안</span>모집 분야·인원·자격·급여·근무시간·마감일은 아직 확정된 값이 없어 비워 두었습니다. 확정되면 이 자리에 채워 넣습니다.</p>
   </div>
 </section>
 </main>
@@ -1049,10 +1258,21 @@ body.locked{overflow:hidden}
         <a href="#about">원 소개</a>
         <a href="#care">공간·돌봄</a>
         <a href="#visit">비용·입소</a>
-        <a href="#news">식단·소식</a>
+        <a href="#booking">방문 예약</a>
+        <a href="#menu">식단표</a>
+        <a href="#news">소식</a>
         <a href="#way">오시는 길</a>
+        <a href="#jobs">채용 공고</a>
       </nav>
     </div>
+
+    <p class="foot-notice">
+      <b>안내</b> — 방문 예약·식단표·소식은 이 페이지에서 시험해 보시는 <b>시안용 예시</b>입니다. 예약과 동의 내용은 서버로 보내지지 않고 <b>이 기기 브라우저에만 저장</b>됩니다. 실제 서비스에서는 예약 접수·확인을 위한 서버와 보호자께 드리는 문자 알림이 필요합니다.
+    </p>
+    <!-- 시험 주소용: 정식 공개 전에 아래 관리자 링크와 안내를 지웁니다 -->
+    <p class="foot-demo-note" style="margin-top:10px;font-size:.79rem;line-height:1.8;color:#8A94A0">※ 시험 주소용 — 관리자 화면(아이디 admin / 비밀번호 1111)은 예약 승인 동작을 보시라고 둔 것으로, 정식 공개 때 이 줄과 아래 [관리자 화면] 단추를 지웁니다.</p>
+    <button class="foot-admin" type="button" id="admOpen">관리자 화면 (시험용)</button>
+
     <p class="foot-copy">© 2026 화성 향남 골든네스트요양원. 이 페이지의 사진과 글은 골든네스트요양원의 것입니다.</p>
   </div>
 </footer>
@@ -1078,9 +1298,85 @@ body.locked{overflow:hidden}
   </button>
 </div>
 
+<!-- 소식 본문 -->
+<div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+  <div class="modal-card">
+    <div class="modal-hd">
+      <div>
+        <h3 id="ntTitle"></h3>
+        <p class="meta" id="ntMeta"></p>
+      </div>
+      <button class="x" id="ntClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="ntBody"></div>
+  </div>
+</div>
+
+<!-- 관리자 화면 (시험 주소용) -->
+<div class="sheet" id="adminSheet" role="dialog" aria-modal="true" aria-label="관리자 화면">
+  <div class="sheet-card">
+    <div class="modal-hd">
+      <div>
+        <h3 id="admTitle">관리자 로그인</h3>
+        <p class="meta">시험 주소용 화면입니다.</p>
+      </div>
+      <button class="x" id="admClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="admBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
   'use strict';
+
+  /* ════════════════════════════════════════════════════════════════════
+     데이터 (한 곳에서 관리)  ── 엑셀 파일을 변환한 결과가 들어갈 자리
+     ────────────────────────────────────────────────────────────────────
+     · MENU_DATA   식단. 키 'YYYY-MM-DD', 값 { b:'아침', l:'점심', d:'저녁', s:'간식' }.
+                   엑셀 주간 식단표를 사이트 형식으로 변환하면 그 결과를 이 객체에
+                   날짜별로 채웁니다. 값이 없는 날짜는 아래 MENU_TEMPLATE(요일별 예시)로
+                   그립니다.
+     · NOTICE_DATA 소식·공지. [{ date:'YYYY-MM-DD', category:'공지', title:'…', body:'…' }].
+                   엑셀 공지 목록을 변환하면 그 결과 배열을 이 자리에 그대로 넣습니다.
+     지금은 둘 다 시안용 예시이고, 화면에는 '시안' 표시가 붙어 있습니다.
+     엑셀 업로드·변환 기능 자체는 아직 넣지 않았습니다(다음 단계).
+  ════════════════════════════════════════════════════════════════════ */
+  /* 첫 화면 아래 바로가기 — 제목·설명·연결은 이 배열에서만 고칩니다.
+     (2026-12-11 사용자 최종 확정: 요양원 소개 · 입소 안내 · 방문 예약 · 식단표 · 오시는 길)
+     '채용 공고'는 상단 메뉴·하단 링크에만 두고 바로가기에는 넣지 않습니다. */
+  var QUICK_LINKS = [
+    { title: '요양원 소개', desc: '부모님의 하루를 맡긴다는 마음', href: '#about' },
+    { title: '입소 안내',   desc: '등급·절차·한 달 비용',        href: '#care' },
+    { title: '방문 예약',   desc: '한 시간에 한 가정, 미리 신청', href: '#booking' },
+    { title: '식단표',     desc: '이번 주 식탁과 지난주·다음 주', href: '#menu' },
+    { title: '오시는 길',   desc: '화성 향남, 건물 앞 주차',      href: '#way' }
+  ];
+
+  var MENU_DATA = {
+    /* 예) '2026-12-07': { b:'잡곡밥, 미역국, 계란찜, 배추김치', l:'잡곡밥, 소고기무국, 고등어구이', d:'잡곡밥, 콩나물국, 돼지불고기', s:'홍시, 두유' } */
+  };
+  /* 월요일부터 일요일 순서의 예시 식단 (MENU_DATA에 그 날짜가 없을 때 사용) */
+  var MENU_TEMPLATE = [
+    { b:'잡곡밥, 미역국, 계란찜, 배추김치', l:'잡곡밥, 소고기무국, 고등어구이, 시금치나물', d:'잡곡밥, 콩나물국, 돼지불고기, 도라지무침', s:'홍시, 두유' },
+    { b:'흰죽, 된장국, 두부조림, 깍두기', l:'잡곡밥, 닭곰탕, 잡채, 열무김치', d:'잡곡밥, 북엇국, 달걀말이, 가지나물', s:'찐빵, 우유' },
+    { b:'잡곡밥, 시래기국, 멸치볶음, 배추김치', l:'잡곡밥, 차돌된장찌개, 생선구이, 무생채', d:'잡곡밥, 감자탕, 시금치무침, 오이소박이', s:'귤, 요구르트' },
+    { b:'야채죽, 장국, 달걀찜, 깍두기', l:'보쌈정식, 잔치국수, 겉절이', d:'잡곡밥, 소고기미역국, 두부구이, 콩나물무침', s:'고구마, 두유' },
+    { b:'잡곡밥, 콩나물국, 어묵볶음, 배추김치', l:'카레라이스, 계란국, 과일샐러드', d:'잡곡밥, 동태탕, 돼지갈비찜, 무나물', s:'바나나, 우유' },
+    { b:'잡곡밥, 미역국, 진미채볶음, 깍두기', l:'비빔밥, 콩나물국, 계란후라이', d:'잡곡밥, 닭백숙, 감자조림, 배추김치', s:'떡, 식혜' },
+    { b:'죽, 된장국, 두부김, 배추김치', l:'잡곡밥, 갈비탕, 도라지무침, 겉절이', d:'잡곡밥, 된장찌개, 조기구이, 시금치나물', s:'홍시, 요구르트' }
+  ];
+  /* 엑셀(공지·소식 목록)을 변환한 결과가 들어갈 배열 */
+  var NOTICE_DATA = [
+    { date:'2026-12-11', category:'공지', title:'홈페이지를 새로 열었습니다',
+      body:'부모님의 하루를 사진과 기록으로 보여 드리는 홈페이지를 준비했습니다.\n\n시설 소개와 비용, 방문 예약, 식단표와 소식을 이곳에서 확인하실 수 있습니다. 방문 예약은 [방문 예약]에서 날짜와 시간을 골라 신청하시고, 급하시면 031-366-1910으로 전화 주세요.' },
+    { date:'2026-12-11', category:'식단', title:'이번 주 식단표를 올렸습니다',
+      body:'원내 주방에서 직접 조리한 이번 주 식사입니다.\n\n어르신의 상태에 따라 부드러운 식사나 다진 식사로 형태를 바꿔 드리고, 삼킴이 불편하신 분은 식사 모양과 양을 따로 확인합니다. 식단표는 [식단표]에서 지난주·다음 주까지 보실 수 있습니다.' },
+    { date:'2026-12-05', category:'활동', title:'12월 활동 사진을 올렸습니다',
+      body:'동백꽃 만들기와 노래·율동 시간, 겨울 간식 사진을 [소식] 아래에 올렸습니다.\n\n사진을 누르면 크게 보실 수 있습니다.' }
+  ];
 
   /* ══════════ 머리말 스크롤 ══════════ */
   var head = document.getElementById('siteHead');
@@ -1375,6 +1671,397 @@ body.locked{overflow:hidden}
   } else {
     revs.forEach(function (el) { el.classList.add('in'); });
   }
+
+  /* ════════════════════════════════════════════════════════════════
+     방문 예약 · 식단표 · 소식 · 관리자(시험용)
+     데이터는 위쪽 MENU_DATA / NOTICE_DATA 한 곳에서만 읽습니다.
+  ════════════════════════════════════════════════════════════════ */
+  var WDAY = ['일', '월', '화', '수', '목', '금', '토'];
+  var TIMES = ['10:00', '11:00', '13:30', '14:30', '15:30', '16:30'];
+
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseYmd(s) {
+    var p = String(s).split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function addDays(d, n) {
+    var x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x;
+  }
+  function mondayOf(d) {
+    var x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x;
+  }
+  function fmtDate(s) {
+    var d = parseYmd(s);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WDAY[d.getDay()] + ')';
+  }
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    }).replace(/'/g, '&#39;');
+  }
+  var memStore = {};
+  function lsGet(k, d) {
+    try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }
+    catch (e) { return (k in memStore) ? memStore[k] : d; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { memStore[k] = v; }
+  }
+
+  var toastEl = document.getElementById('toast'), toastT = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ══════════ 방문 예약 ══════════ */
+  var BK_KEY = 'gn_visit_bookings';
+  var MINE_KEY = 'gn_visit_mine';
+  var bk = { date: ymd(new Date()), time: null, confirmCancel: null };
+  var bookings = function () { return lsGet(BK_KEY, []); };
+  var mineIds = function () { return lsGet(MINE_KEY, []); };
+
+  function takenAt(date, time) {
+    return bookings().some(function (r) { return r.date === date && r.time === time && r.status !== '반려'; });
+  }
+
+  function renderBookDates() {
+    var box = document.getElementById('bookDates');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < 14; i++) {
+      var d = addDays(new Date(), i), key = ymd(d), isToday = (i === 0);
+      html += '<button class="dchip' + (isToday ? ' is-today' : '') + '" type="button" data-bk-date="' + key + '"'
+        + ' aria-pressed="' + (key === bk.date) + '"'
+        + ' aria-label="' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WDAY[d.getDay()] + '요일' + (isToday ? ' (오늘)' : '') + '">'
+        + '<b>' + d.getDate() + '</b>'
+        + '<i>' + (d.getMonth() + 1) + '월 ' + WDAY[d.getDay()] + '</i>'
+        + '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderBookSlots() {
+    var box = document.getElementById('bookSlots');
+    if (!box) return;
+    box.innerHTML = TIMES.map(function (t) {
+      var taken = takenAt(bk.date, t);
+      return '<button class="slot" type="button" data-bk-time="' + t + '" aria-pressed="' + (bk.time === t) + '"'
+        + (taken ? ' disabled' : '') + '>' + t + (taken ? '<em>마감</em>' : '') + '</button>';
+    }).join('');
+  }
+
+  function renderMyRes() {
+    var box = document.getElementById('myRes');
+    if (!box) return;
+    var ids = mineIds();
+    var list = bookings().filter(function (r) { return ids.indexOf(r.id) > -1; })
+      .sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+    if (!list.length) {
+      box.innerHTML = '<p class="cap-note">아직 신청한 예약이 없습니다. 위에서 날짜와 시간을 골라 신청하시면 이곳에 표시됩니다.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (r) {
+      var st = r.status === '승인' ? ['ok', '승인 완료'] : (r.status === '반려' ? ['no', '반려'] : ['wait', '승인 대기']);
+      return '<div class="myres">'
+        + '<div class="l1"><b>' + esc(fmtDate(r.date)) + ' ' + esc(r.time) + '</b><span class="badge ' + st[0] + '">' + st[1] + '</span></div>'
+        + '<p class="l2">' + esc(r.elder) + ' 어르신 · ' + esc(r.name) + ' (' + esc(r.rel) + ')<br>' + esc(r.phone)
+        + (r.memo ? '<br>“' + esc(r.memo) + '”' : '') + '</p>'
+        + '<div class="acts"><button class="btn line" type="button" data-bk-cancel="' + esc(r.id) + '">'
+        + (bk.confirmCancel === r.id ? '한 번 더 누르면 취소됩니다' : '예약 취소') + '</button></div>'
+        + '</div>';
+    }).join('');
+  }
+
+  (function bindBooking() {
+    var datesBox = document.getElementById('bookDates');
+    var slotsBox = document.getElementById('bookSlots');
+    var myBox = document.getElementById('myRes');
+    var submit = document.getElementById('bkSubmit');
+    if (!datesBox || !slotsBox || !submit) return;
+
+    datesBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bk-date]');
+      if (!b) return;
+      bk.date = b.dataset.bkDate;
+      bk.time = null;
+      document.getElementById('bkDone').hidden = true;
+      renderBookDates(); renderBookSlots();
+    });
+
+    slotsBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bk-time]');
+      if (!b || b.disabled) return;
+      bk.time = b.dataset.bkTime;
+      renderBookSlots();
+    });
+
+    myBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bk-cancel]');
+      if (!b) return;
+      var id = b.dataset.bkCancel;
+      if (bk.confirmCancel !== id) { bk.confirmCancel = id; renderMyRes(); return; }
+      lsSet(BK_KEY, bookings().filter(function (r) { return r.id !== id; }));
+      lsSet(MINE_KEY, mineIds().filter(function (x) { return x !== id; }));
+      bk.confirmCancel = null;
+      renderMyRes(); renderBookSlots();
+      toast('예약을 취소했습니다.');
+    });
+
+    submit.addEventListener('click', function () {
+      var name = document.getElementById('bkName').value.trim();
+      var phone = document.getElementById('bkPhone').value.trim();
+      var elder = document.getElementById('bkElder').value.trim();
+      var rel = document.getElementById('bkRel').value;
+      var memo = document.getElementById('bkMemo').value.trim();
+      var agree = document.getElementById('bkAgree');
+      var done = document.getElementById('bkDone');
+
+      if (!bk.time) { toast('방문하실 시간을 골라 주세요.'); slotsBox.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      if (!name) { toast('성함을 적어 주세요.'); document.getElementById('bkName').focus(); return; }
+      if (phone.replace(/[^0-9]/g, '').length < 9) { toast('연락처를 정확히 적어 주세요.'); document.getElementById('bkPhone').focus(); return; }
+      if (!elder) { toast('어르신 성함을 적어 주세요.'); document.getElementById('bkElder').focus(); return; }
+      if (!agree.checked) { toast('이름·연락처 수집에 동의해 주세요.'); agree.focus(); return; }
+      if (takenAt(bk.date, bk.time)) {
+        toast('방금 마감된 시간입니다. 다른 시간을 골라 주세요.');
+        bk.time = null; renderBookSlots(); return;
+      }
+
+      var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      var arr = bookings();
+      arr.push({ id: id, date: bk.date, time: bk.time, name: name, phone: phone,
+                 elder: elder, rel: rel, memo: memo, status: '대기', createdAt: ymd(new Date()) });
+      lsSet(BK_KEY, arr);
+      var ids = mineIds(); ids.push(id); lsSet(MINE_KEY, ids);
+
+      var when = fmtDate(bk.date) + ' ' + bk.time;
+      bk.time = null;
+      renderBookSlots(); renderMyRes();
+      done.innerHTML = '<b>방문 예약을 신청했습니다</b>' + esc(when) + ' · ' + esc(elder) + ' 어르신<br>'
+        + '원에서 확인 후 <b>' + esc(phone) + '</b>로 연락드립니다. 이 기기 브라우저에만 저장된 시안입니다.';
+      done.hidden = false;
+      toast('방문 예약을 신청했습니다. 원에서 확인 후 연락드립니다.');
+    });
+  })();
+
+  /* ══════════ 식단표 ══════════ */
+  var menuWeek = 0;
+  function menuFor(key) {
+    if (MENU_DATA[key]) return MENU_DATA[key];
+    var d = parseYmd(key);
+    return MENU_TEMPLATE[(d.getDay() + 6) % 7] || null;
+  }
+  function renderMenu() {
+    var box = document.getElementById('menuBox');
+    if (!box) return;
+    var mon = addDays(mondayOf(new Date()), menuWeek * 7);
+    var sun = addDays(mon, 6);
+    var todayKey = ymd(new Date());
+    var heads = '', rows = { b: [], l: [], d: [], s: [] }, hasToday = false;
+
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(mon, i), key = ymd(d), isToday = (key === todayKey);
+      if (isToday) hasToday = true;
+      heads += '<th scope="col" class="' + (isToday ? 'today' : '') + '">' + WDAY[d.getDay()]
+        + '<small>' + (d.getMonth() + 1) + '.' + d.getDate() + '</small></th>';
+      var mm = menuFor(key) || {};
+      ['b', 'l', 'd', 's'].forEach(function (k) {
+        rows[k].push('<td class="' + (isToday ? 'today' : '') + '">' + (mm[k] ? esc(mm[k]) : '—') + '</td>');
+      });
+    }
+
+    box.innerHTML = '<table class="menu">'
+      + '<thead><tr><th scope="col">구분</th>' + heads + '</tr></thead>'
+      + '<tbody>'
+      + '<tr><th scope="row">아침</th>' + rows.b.join('') + '</tr>'
+      + '<tr><th scope="row">점심</th>' + rows.l.join('') + '</tr>'
+      + '<tr><th scope="row">저녁</th>' + rows.d.join('') + '</tr>'
+      + '<tr><th scope="row">간식</th>' + rows.s.join('') + '</tr>'
+      + '</tbody></table>';
+
+    var tag = menuWeek === 0 ? '<small>이번 주</small>' : (menuWeek === 1 ? '<small>다음 주</small>' : (menuWeek === -1 ? '<small>지난 주</small>' : ''));
+    document.getElementById('menuRange').innerHTML = (mon.getMonth() + 1) + '월 ' + mon.getDate() + '일 ~ '
+      + (sun.getMonth() + 1) + '월 ' + sun.getDate() + '일' + tag;
+    document.getElementById('menuToday').innerHTML = hasToday
+      ? '오늘 <b>' + (parseYmd(todayKey).getMonth() + 1) + '월 ' + parseYmd(todayKey).getDate() + '일(' + WDAY[parseYmd(todayKey).getDay()] + ')</b> 식단이 표시되어 있습니다.'
+      : '이 주에는 오늘 날짜가 없습니다. 화살표로 이번 주까지 옮기면 오늘 식단이 표시됩니다.';
+  }
+  (function bindMenu() {
+    var prev = document.getElementById('menuPrev'), next = document.getElementById('menuNext');
+    if (!prev || !next) return;
+    prev.addEventListener('click', function () { menuWeek--; renderMenu(); });
+    next.addEventListener('click', function () { menuWeek++; renderMenu(); });
+  })();
+
+  /* ══════════ 소식 (공지) ══════════ */
+  var noticeSorted = [];
+  function renderNotices() {
+    var box = document.getElementById('noticeList');
+    if (!box) return;
+    noticeSorted = NOTICE_DATA.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    box.innerHTML = noticeSorted.length ? noticeSorted.map(function (n, i) {
+      return '<button class="notice-row" type="button" data-notice="' + i + '">'
+        + '<span class="cat">' + esc(n.category || '공지') + '</span>'
+        + '<span class="ttl">' + esc(n.title) + '</span>'
+        + '<span class="dt">' + esc(String(n.date).replace(/-/g, '.')) + '</span>'
+        + '</button>';
+    }).join('') : '<p class="cap-note">등록된 소식이 없습니다.</p>';
+  }
+
+  (function bindNotice() {
+    var list = document.getElementById('noticeList');
+    var modal = document.getElementById('noticeModal');
+    if (!list || !modal) return;
+    var lastFocus = null;
+
+    function open(id) {
+      var n = noticeSorted[Number(id)];
+      if (!n) return;
+      document.getElementById('ntTitle').textContent = n.title;
+      document.getElementById('ntMeta').textContent = String(n.date).replace(/-/g, '.') + ' · ' + (n.category || '공지') + ' · 골든네스트요양원';
+      document.getElementById('ntBody').textContent = n.body || '';
+      modal.classList.add('on');
+      document.body.classList.add('locked');
+      lastFocus = document.activeElement;
+      document.getElementById('ntClose').focus();
+    }
+    function close() {
+      modal.classList.remove('on');
+      document.body.classList.remove('locked');
+      if (lastFocus) lastFocus.focus();
+    }
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-notice]');
+      if (b) open(b.dataset.notice);
+    });
+    document.getElementById('ntClose').addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('on')) close(); });
+  })();
+
+  /* ══════════ 관리자 화면 (시험 주소용) ══════════ */
+  var ADM_ID = 'admin', ADM_PW = '1111';
+  var mb = document.getElementById('adminSheet');
+  var mbTitle = document.getElementById('admTitle');
+  var mbBody = document.getElementById('admBody');
+  var admSigned = false;
+  try { admSigned = sessionStorage.getItem('gn_adm_demo') === '1'; } catch (e) {}
+
+  function openAdmin() {
+    if (!mb) return;
+    mb.classList.add('on');
+    document.body.classList.add('locked');
+    if (admSigned) renderAdmin(); else renderAdmLogin();
+  }
+  function closeAdmin() {
+    if (!mb) return;
+    mb.classList.remove('on');
+    document.body.classList.remove('locked');
+    renderMyRes();
+  }
+  function renderAdmLogin() {
+    mbTitle.textContent = '관리자 로그인';
+    mbBody.innerHTML =
+      '<form id="admForm" autocomplete="on">'
+      + '<div class="field"><label for="admId">아이디</label><input id="admId" type="text" autocomplete="username" placeholder="아이디"></div>'
+      + '<div class="field"><label for="admPw">비밀번호</label><input id="admPw" type="password" autocomplete="current-password" placeholder="비밀번호"></div>'
+      + '<p class="adm-err" id="admErr"></p>'
+      + '<button class="btn navy full" type="submit">로그인</button>'
+      + '</form>'
+      + '<p class="news-note" style="margin-top:18px"><span class="demo-tag">시험</span>시험 주소용 계정 — 아이디 <b>admin</b> / 비밀번호 <b>1111</b>. 예약 승인·반려를 확인해 보시는 화면이며, 정식 공개 전에 이 로그인과 안내를 없앱니다.</p>';
+    document.getElementById('admForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var id = document.getElementById('admId').value.trim();
+      var pw = document.getElementById('admPw').value.trim();
+      if (id === ADM_ID && pw === ADM_PW) {
+        admSigned = true;
+        try { sessionStorage.setItem('gn_adm_demo', '1'); } catch (e2) {}
+        renderAdmin();
+        toast('관리자로 들어왔습니다.');
+      } else {
+        document.getElementById('admErr').textContent = '아이디 또는 비밀번호가 맞지 않습니다.';
+      }
+    });
+  }
+  function renderAdmin() {
+    var list = bookings().slice().sort(function (a, b) {
+      var pa = a.status === '대기' ? 0 : 1, pb = b.status === '대기' ? 0 : 1;
+      return pa - pb || (a.date + a.time).localeCompare(b.date + b.time);
+    });
+    var pend = list.filter(function (r) { return r.status === '대기'; }).length;
+    mbTitle.textContent = '방문 예약 관리';
+    mbBody.innerHTML =
+      '<p class="adm-label" style="margin-top:0">승인 대기 ' + pend + '건 · 전체 ' + list.length + '건</p>'
+      + (list.length ? list.map(function (r) {
+          var st = r.status === '승인' ? ['ok', '승인 완료'] : (r.status === '반려' ? ['no', '반려'] : ['wait', '승인 대기']);
+          return '<div class="adm-item">'
+            + '<div class="t"><b>' + esc(fmtDate(r.date)) + ' ' + esc(r.time) + '</b><span class="badge ' + st[0] + '">' + st[1] + '</span></div>'
+            + '<p>' + esc(r.elder) + ' 어르신 · 신청 ' + esc(r.name) + ' (' + esc(r.rel) + ') · ' + esc(r.phone) + '</p>'
+            + (r.memo ? '<p>“' + esc(r.memo) + '”</p>' : '')
+            + (r.status === '대기'
+                ? '<div class="acts"><button class="btn navy" type="button" data-adm-ok="' + esc(r.id) + '">승인</button>'
+                  + '<button class="btn line" type="button" data-adm-no="' + esc(r.id) + '">반려</button></div>'
+                : '<div class="acts"><button class="btn line" type="button" data-adm-ok="' + esc(r.id) + '">승인으로 바꾸기</button>'
+                  + '<button class="btn line" type="button" data-adm-no="' + esc(r.id) + '">반려로 바꾸기</button></div>')
+            + '</div>';
+        }).join('') : '<p class="cap-note">아직 신청된 방문 예약이 없습니다.</p>')
+      + '<div style="display:flex;gap:8px;margin-top:22px;flex-wrap:wrap">'
+      + '<button class="btn line" type="button" id="admLogout">로그아웃</button>'
+      + '<button class="btn navy" type="button" id="admHome">홈페이지로</button></div>'
+      + '<p class="news-note" style="margin-top:16px"><span class="demo-tag">시험</span>승인 결과는 이 브라우저의 보호자 화면([방문 예약]의 신청한 예약)에 바로 표시됩니다. 실제 서비스에서는 원에서 승인하면 신청하신 분께 문자로 알림이 갑니다.</p>';
+  }
+  (function bindAdmin() {
+    var open = document.getElementById('admOpen');
+    if (!mb || !open) return;
+    open.addEventListener('click', openAdmin);
+    document.getElementById('admClose').addEventListener('click', closeAdmin);
+    mb.addEventListener('click', function (e) {
+      if (e.target === mb) { closeAdmin(); return; }
+      var ok = e.target.closest('[data-adm-ok]');
+      var no = e.target.closest('[data-adm-no]');
+      if (ok || no) {
+        var id = (ok || no).dataset[ok ? 'admOk' : 'admNo'];
+        var arr = bookings();
+        var r = arr.filter(function (x) { return x.id === id; })[0];
+        if (r) { r.status = ok ? '승인' : '반려'; lsSet(BK_KEY, arr); }
+        renderAdmin(); renderMyRes();
+        toast(ok ? '예약을 승인했습니다.' : '예약을 반려했습니다.');
+        return;
+      }
+      if (e.target.closest('#admLogout')) {
+        admSigned = false;
+        try { sessionStorage.removeItem('gn_adm_demo'); } catch (e2) {}
+        renderAdmLogin(); toast('관리자 화면에서 나왔습니다.'); return;
+      }
+      if (e.target.closest('#admHome')) { closeAdmin(); return; }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mb.classList.contains('on')) closeAdmin(); });
+  })();
+
+  renderBookDates();
+  renderBookSlots();
+  renderMyRes();
+  renderMenu();
+  renderNotices();
+
+  /* ══════════ 첫 화면 아래 네 칸 바로가기 ══════════ */
+  (function renderQuick() {
+    var box = document.getElementById('quickGrid');
+    if (!box) return;
+    box.innerHTML = QUICK_LINKS.map(function (q, i) {
+      return '<a class="quick-card" href="' + esc(q.href) + '">'
+        + '<span class="quick-no">' + ('0' + (i + 1)).slice(-2) + '</span>'
+        + '<span class="quick-title">' + esc(q.title) + '</span>'
+        + '<span class="quick-desc">' + esc(q.desc || '') + '</span>'
+        + '<span class="quick-arrow" aria-hidden="true">'
+        + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        + '</span></a>';
+    }).join('');
+  })();
 })();
 </script>
 </body>
