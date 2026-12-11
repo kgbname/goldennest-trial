@@ -137,6 +137,11 @@ figure{margin:0}
 .mnav-foot .btn{width:100%}
 .mnav-addr{margin-top:14px;font-size:.82rem;color:var(--muted);line-height:1.7}
 body.locked{overflow:hidden}
+@media (max-height:900px){
+  .mnav-links{margin-top:20px}
+  .mnav-links a{padding:15px 4px;font-size:1.1rem}
+  .mnav-foot{padding-top:22px;padding-bottom:76px}
+}
 
 /* ═══════════════ 첫 화면 ═══════════════ */
 .hero-shell{position:relative;margin-top:84px}
@@ -440,7 +445,7 @@ body.locked{overflow:hidden}
 .quick-arrow{position:absolute;right:18px;bottom:18px;width:22px;height:22px;color:var(--gold-deep);transition:transform .22s}
 .quick-arrow svg{width:100%;height:100%;display:block}
 .quick-card:hover .quick-arrow{transform:translateX(3px)}
-@media (max-width:420px){.quick-card{padding:18px 15px 17px}.quick-desc{padding-right:20px;font-size:.78rem}}
+@media (max-width:420px){.quick-card{padding:18px 15px 17px}.quick-desc{padding-right:28px;font-size:.78rem}}
 @media (max-width:699px){
   .quick-grid > .quick-card:last-child:nth-child(odd){grid-column:span 2}
 }
