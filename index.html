@@ -11,6 +11,9 @@
 <link rel="icon" href="assets/photos/logo-mark-t.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
 <script>
   document.documentElement.classList.add('js');
   try { if (localStorage.getItem('gn_textsize') === 'big') document.documentElement.classList.add('big'); } catch (e) {}
@@ -92,12 +95,14 @@ figure{margin:0}
 /* ═══════════════ 머리말 ═══════════════ */
 .site-head{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,248,243,.93);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 .site-head.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 20px rgba(11,37,69,.05)}
-.head-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding:10px 0}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:12px;flex:none}
 .brand img{width:40px;height:40px;object-fit:contain}
-.brand-txt{display:flex;flex-direction:column;line-height:1.2}
-.brand-name{font-size:.98rem;font-weight:700;color:var(--navy);letter-spacing:-0.02em}
-.brand-en{margin-top:3px;font-size:.56rem;font-weight:600;letter-spacing:.24em;color:var(--gold-deep);text-transform:uppercase}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:.88rem;font-weight:700;color:var(--navy);letter-spacing:-0.005em;white-space:nowrap}
+.brand-name .brand-region{margin-left:.2em;font-size:.78em;font-weight:600;letter-spacing:0;color:var(--gold-deep)}
+.brand-en{margin-top:2px;font-size:.54rem;font-weight:600;letter-spacing:.24em;color:var(--gold-deep);text-transform:uppercase}
+.brand-script{margin-top:0;font-family:'Great Vibes','Segoe Script','Bradley Hand','Snell Roundhand',cursive;font-size:1.3rem;font-weight:400;line-height:1.05;letter-spacing:.01em;color:var(--gold)}
 .head-nav{display:none;align-items:center;gap:38px}
 .head-nav a{position:relative;font-size:.95rem;font-weight:600;color:var(--navy);padding:6px 0;transition:color .2s}
 .head-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
@@ -121,8 +126,9 @@ figure{margin:0}
 }
 @media (min-width:1080px) and (max-width:1279px){
   .head-nav a{font-size:.85rem}
-  .brand-name{font-size:.9rem}
-  .brand-en{font-size:.52rem}
+  .brand-name{font-size:.82rem}
+  .brand-en{font-size:.5rem}
+  .brand-script{font-size:1.18rem}
 }
 
 /* 모바일 메뉴 */
@@ -438,19 +444,21 @@ body.locked{overflow:hidden}
 @media (max-width:420px){.textsize button{padding:10px 20px;font-size:.9rem}}
 
 /* ═══════════════ 바로가기 네 칸 ═══════════════ */
-.quick{padding:30px 0 10px;background:var(--bg)}
+.quick{padding:32px 0 12px;background:var(--bg)}
 .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (min-width:700px){.quick-grid{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1100px){.quick-grid{grid-template-columns:repeat(5,1fr);gap:14px}}
-.quick-card{position:relative;display:flex;flex-direction:column;min-height:100%;padding:22px 20px 20px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);transition:border-color .22s,box-shadow .22s,transform .22s}
+.quick-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-height:100%;padding:28px 16px 26px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);text-align:center;transition:border-color .22s,box-shadow .22s,transform .22s}
 .quick-card:hover{border-color:rgba(11,37,69,.28);box-shadow:0 16px 36px rgba(11,37,69,.08);transform:translateY(-2px)}
-.quick-no{font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--gold-deep)}
-.quick-title{margin-top:10px;font-size:calc(1.02rem * var(--tScale));font-weight:700;color:var(--navy);letter-spacing:-0.02em;line-height:1.4}
-.quick-desc{margin-top:7px;padding-right:26px;font-size:.82rem;line-height:1.65;color:var(--muted)}
-.quick-arrow{position:absolute;right:18px;bottom:18px;width:22px;height:22px;color:var(--gold-deep);transition:transform .22s}
+.quick-no{position:absolute;top:13px;left:15px;font-size:.64rem;font-weight:700;letter-spacing:.14em;color:var(--gold-deep);opacity:.9}
+.quick-ico{display:block;flex:none;width:48px;height:48px;color:var(--gold);transition:color .22s,transform .22s}
+.quick-ico svg{display:block;width:100%;height:100%}
+.quick-card:hover .quick-ico{color:var(--gold-deep);transform:translateY(-2px)}
+.quick-title{font-size:calc(.95rem * var(--tScale));font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1.35}
+.quick-arrow{position:absolute;right:15px;bottom:15px;width:18px;height:18px;color:var(--gold-deep);opacity:.65;transition:transform .22s}
 .quick-arrow svg{width:100%;height:100%;display:block}
-.quick-card:hover .quick-arrow{transform:translateX(3px)}
-@media (max-width:420px){.quick-card{padding:18px 15px 17px}.quick-desc{padding-right:28px;font-size:.78rem}}
+.quick-card:hover .quick-arrow{transform:translateX(3px);opacity:1}
+@media (max-width:420px){.quick-card{padding:22px 10px 20px;gap:9px}.quick-ico{width:42px;height:42px}.quick-title{font-size:calc(.87rem * var(--tScale))}.quick-no{top:10px;left:11px;font-size:.6rem}}
 @media (max-width:699px){
   .quick-grid > .quick-card:last-child:nth-child(odd){grid-column:span 2}
 }
@@ -575,8 +583,9 @@ body.locked{overflow:hidden}
     <a class="brand" href="#top" aria-label="화성 향남 골든네스트요양원, 처음으로">
       <img src="assets/photos/logo-mark-t.png" alt="">
       <span class="brand-txt">
-        <span class="brand-name">화성 향남 골든네스트요양원</span>
+        <span class="brand-name">골든네스트 요양원 <span class="brand-region">화성 향남</span></span>
         <span class="brand-en">Golden Nest Care</span>
+        <span class="brand-script">Premium</span>
       </span>
     </a>
 
@@ -610,8 +619,9 @@ body.locked{overflow:hidden}
     <a class="brand" href="#top">
       <img src="assets/photos/logo-mark-t.png" alt="">
       <span class="brand-txt">
-        <span class="brand-name">화성 향남 골든네스트요양원</span>
+        <span class="brand-name">골든네스트 요양원 <span class="brand-region">화성 향남</span></span>
         <span class="brand-en">Golden Nest Care</span>
+        <span class="brand-script">Premium</span>
       </span>
     </a>
     <button class="mnav-close" id="mnavClose" aria-label="메뉴 닫기">✕</button>
@@ -694,7 +704,7 @@ body.locked{overflow:hidden}
   </aside>
 </div>
 
-<!-- ═══════════ 바로가기 네 칸 ═══════════ -->
+<!-- ═══════════ 바로가기 다섯 칸 ═══════════ -->
 <nav class="quick" aria-label="바로가기">
   <div class="wrap">
     <div class="quick-grid" id="quickGrid"></div>
@@ -1359,15 +1369,22 @@ body.locked{overflow:hidden}
      지금은 둘 다 시안용 예시이고, 화면에는 '시안' 표시가 붙어 있습니다.
      엑셀 업로드·변환 기능 자체는 아직 넣지 않았습니다(다음 단계).
   ════════════════════════════════════════════════════════════════════ */
-  /* 첫 화면 아래 바로가기 — 제목·설명·연결은 이 배열에서만 고칩니다.
+  /* 첫 화면 아래 바로가기 — 아이콘·제목·연결은 이 배열에서만 고칩니다.
      (2026-12-11 사용자 최종 확정: 요양원 소개 · 입소 안내 · 방문 예약 · 식단표 · 오시는 길)
-     '채용 공고'는 상단 메뉴·하단 링크에만 두고 바로가기에는 넣지 않습니다. */
+     '채용 공고'는 상단 메뉴·하단 링크에만 두고 바로가기에는 넣지 않습니다.
+     2026-12-13 사용자 지시: 글자 대신 그림(심볼)으로. 아이콘은 외부 라이브러리 없이
+     이 파일에서 직접 그린 SVG(24 칸, 선 1.5). desc는 화면에 넣지 않고 자료로만 남깁니다. */
   var QUICK_LINKS = [
-    { title: '요양원 소개', desc: '부모님의 하루를 맡긴다는 마음', href: '#about' },
-    { title: '입소 안내',   desc: '등급·절차·한 달 비용',        href: '#care' },
-    { title: '방문 예약',   desc: '한 시간에 한 가정, 미리 신청', href: '#booking' },
-    { title: '식단표',     desc: '이번 주 식탁과 지난주·다음 주', href: '#menu' },
-    { title: '오시는 길',   desc: '화성 향남, 건물 앞 주차',      href: '#way' }
+    { title: '요양원 소개', desc: '부모님의 하루를 맡긴다는 마음', href: '#about',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.7 12 3.9l8.4 6.8"/><path d="M5.5 9.4v9.5a1.4 1.4 0 0 0 1.4 1.4h10.2a1.4 1.4 0 0 0 1.4-1.4V9.4"/><path d="M9.6 20.3v-4.6a2.4 2.4 0 0 1 4.8 0v4.6"/></svg>' },
+    { title: '입소 안내',   desc: '등급·절차·한 달 비용',        href: '#care',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 3.8H6.6A1.6 1.6 0 0 0 5 5.4v13.2a1.6 1.6 0 0 0 1.6 1.6h6.8"/><path d="M10 12h8.8"/><path d="M15.7 8.7 19 12l-3.3 3.3"/></svg>' },
+    { title: '방문 예약',   desc: '한 시간에 한 가정, 미리 신청', href: '#booking',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="14.8" rx="2.2"/><path d="M3.6 9.9h16.8"/><path d="M8.4 3.6v3.3M15.6 3.6v3.3"/><path d="M9.4 14.9l2 2 3.4-3.7"/></svg>' },
+    { title: '식단표',     desc: '이번 주 식탁과 지난주·다음 주', href: '#menu',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 11.3h16.4a8.2 8.2 0 0 1-16.4 0Z"/><path d="M8.4 21.1h5.2"/><ellipse cx="21.2" cy="5.3" rx="1.4" ry="1.9"/><path d="M21.2 7.2v6.6"/><path d="M5.9 9c.9-.85.9-2.05 0-2.9M9.7 9c.9-.85.9-2.05 0-2.9"/></svg>' },
+    { title: '오시는 길',   desc: '화성 향남, 건물 앞 주차',      href: '#way',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.2s7.1-5.6 7.1-10.9a7.1 7.1 0 1 0-14.2 0C4.9 15.6 12 21.2 12 21.2Z"/><circle cx="12" cy="10.2" r="2.5"/></svg>' }
   ];
 
   var MENU_DATA = {
@@ -2063,15 +2080,15 @@ body.locked{overflow:hidden}
   renderMenu();
   renderNotices();
 
-  /* ══════════ 첫 화면 아래 네 칸 바로가기 ══════════ */
+  /* ══════════ 첫 화면 아래 바로가기 다섯 칸 (아이콘 중심) ══════════ */
   (function renderQuick() {
     var box = document.getElementById('quickGrid');
     if (!box) return;
     box.innerHTML = QUICK_LINKS.map(function (q, i) {
       return '<a class="quick-card" href="' + esc(q.href) + '">'
-        + '<span class="quick-no">' + ('0' + (i + 1)).slice(-2) + '</span>'
+        + '<span class="quick-no" aria-hidden="true">' + ('0' + (i + 1)).slice(-2) + '</span>'
+        + '<span class="quick-ico" aria-hidden="true">' + q.icon + '</span>'
         + '<span class="quick-title">' + esc(q.title) + '</span>'
-        + '<span class="quick-desc">' + esc(q.desc || '') + '</span>'
         + '<span class="quick-arrow" aria-hidden="true">'
         + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         + '</span></a>';
