@@ -152,9 +152,12 @@ body.locked{overflow:hidden}
 .slide::after{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(8,22,40,.80) 0%,rgba(8,22,40,.52) 42%,rgba(8,22,40,.14) 76%,rgba(8,22,40,.06) 100%),
   linear-gradient(0deg,rgba(8,22,40,.35) 0%,rgba(8,22,40,0) 40%)}
+.slide.hero-building::after{background:
+  linear-gradient(90deg,rgba(8,22,40,.86) 0%,rgba(8,22,40,.64) 28%,rgba(8,22,40,.20) 50%,rgba(8,22,40,.03) 70%,rgba(8,22,40,0) 100%),
+  linear-gradient(0deg,rgba(8,22,40,.30) 0%,rgba(8,22,40,0) 38%)}
 .hero-inner{position:relative;height:100%;display:flex;align-items:center;z-index:2}
 .hero-copy{max-width:640px;padding:0 0 26px}
-.hero-kicker{font-size:.78rem;font-weight:600;letter-spacing:.2em;color:#E7D6BC;text-transform:uppercase}
+.hero-kicker{font-size:.78rem;font-weight:600;letter-spacing:.2em;color:#E7D6BC;text-transform:uppercase;text-shadow:0 1px 10px rgba(8,22,40,.55)}
 .hero h1{margin-top:18px;color:#fff;font-size:calc(clamp(2rem,4.2vw,3.4rem) * var(--tScale));line-height:1.32;letter-spacing:-0.04em;text-shadow:0 2px 24px rgba(8,22,40,.25)}
 .hero-sub{margin-top:20px;max-width:520px;font-size:1rem;line-height:1.85;color:rgba(255,255,255,.88)}
 .hero-dots{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
@@ -180,6 +183,7 @@ body.locked{overflow:hidden}
   .hero{min-height:440px;height:60vh;max-height:560px}
   .hero::after{background:linear-gradient(0deg,rgba(8,22,40,.55) 0%,rgba(8,22,40,.08) 70%)}
   .slide::after{background:linear-gradient(0deg,rgba(8,22,40,.80) 0%,rgba(8,22,40,.42) 55%,rgba(8,22,40,.20) 100%)}
+  .slide.hero-building::after{background:linear-gradient(0deg,rgba(8,22,40,.80) 0%,rgba(8,22,40,.42) 55%,rgba(8,22,40,.16) 100%)}
   .hero-inner{align-items:flex-end;padding-bottom:78px}
   .slide img{object-position:50% 34%}
   .hero-copy{padding-bottom:0}
@@ -634,7 +638,7 @@ body.locked{overflow:hidden}
 <!-- ═══════════ 첫 화면 ═══════════ -->
 <div class="hero-shell">
   <section class="hero" aria-label="골든네스트요양원 소개 사진" aria-roledescription="슬라이드">
-    <div class="slide on">
+    <div class="slide on hero-building">
       <picture>
         <source media="(max-width:640px) and (orientation:portrait)" type="image/webp" srcset="assets/photos/building-hero-mobile.webp">
         <source media="(max-width:640px) and (orientation:portrait)" srcset="assets/photos/building-hero-mobile.jpg">
