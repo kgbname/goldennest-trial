@@ -148,7 +148,7 @@ body.locked{overflow:hidden}
 .hero{position:relative;height:min(78vh,720px);min-height:540px;overflow:hidden;background:var(--navy)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .slide::after{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(8,22,40,.80) 0%,rgba(8,22,40,.52) 42%,rgba(8,22,40,.14) 76%,rgba(8,22,40,.06) 100%),
   linear-gradient(0deg,rgba(8,22,40,.35) 0%,rgba(8,22,40,0) 40%)}
@@ -181,6 +181,7 @@ body.locked{overflow:hidden}
   .hero::after{background:linear-gradient(0deg,rgba(8,22,40,.55) 0%,rgba(8,22,40,.08) 70%)}
   .slide::after{background:linear-gradient(0deg,rgba(8,22,40,.80) 0%,rgba(8,22,40,.42) 55%,rgba(8,22,40,.20) 100%)}
   .hero-inner{align-items:flex-end;padding-bottom:78px}
+  .slide img{object-position:50% 34%}
   .hero-copy{padding-bottom:0}
   .hero-sub{font-size:.95rem}
   .hero-dots{bottom:26px}
@@ -634,7 +635,12 @@ body.locked{overflow:hidden}
 <div class="hero-shell">
   <section class="hero" aria-label="골든네스트요양원 소개 사진" aria-roledescription="슬라이드">
     <div class="slide on">
-      <img src="assets/photos/first.jpg" alt="현관을 들어서면 나오는 응접실. 창가에 분홍색 의자와 테이블이 있고 난간과 나무 장식이 있습니다." fetchpriority="high">
+      <picture>
+        <source media="(max-width:640px) and (orientation:portrait)" type="image/webp" srcset="assets/photos/building-hero-mobile.webp">
+        <source media="(max-width:640px) and (orientation:portrait)" srcset="assets/photos/building-hero-mobile.jpg">
+        <source type="image/webp" srcset="assets/photos/building-hero.webp">
+        <img src="assets/photos/building-hero.jpg" width="1672" height="941" alt="화성 향남 골든네스트요양원 건물 정면. 베이지색 돌 마감과 붉은 벽돌이 섞인 4층 건물에 '골든네스트 요양원' 간판이 걸려 있고, 1층 입구 위로 노란 차양이 있습니다." fetchpriority="high">
+      </picture>
     </div>
     <div class="slide">
       <img src="assets/photos/terrace.jpg" alt="건물 옆 넓은 테라스와 정원, 멀리 산이 보이는 풍경" loading="eager">
@@ -649,7 +655,7 @@ body.locked{overflow:hidden}
           <div class="slide-copy" data-slide="0">
             <p class="hero-kicker">화성 향남 · 노인요양시설</p>
             <h1>따뜻한 일상이<br>머무는 공간</h1>
-            <p class="hero-sub">현관을 들어서면 바로 보이는 응접실. 부모님의 하루는 이 자리에서 시작됩니다.</p>
+            <p class="hero-sub">1층 단독건물. 정원과 테라스, 원내에서 직접 짓는 식사까지.</p>
           </div>
           <div class="slide-copy" data-slide="1" hidden>
             <p class="hero-kicker">1층 발코니에서 정원까지</p>
